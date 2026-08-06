@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plural Pronunciation /s/, /z/, /iz/ - Grade 6 Challenge</title>
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --card-bg: #1e293b;
+      --color-s: #ef4444;
+      --color-z: #3b82f6;
+      --color-iz: #10b981;
+      --text-light: #f8fafc;
+      --accent-yellow: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    header {
+      width: 100%;
+      max-width: 700px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent-yellow);
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    .btn-download {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
+    }
+
+    .stats-bar {
+      width: 100%;
+      max-width: 700px;
+      display: flex;
+      justify-content: space-between;
+      background-color: var(--card-bg);
+      padding: 12px 20px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    /* Game Container */
+    .game-viewport {
+      position: relative;
+      width: 100%;
+      max-width: 700px;
+      height: 480px;
+      background: linear-gradient(to bottom, #1e293b 0%, #0f172a 100%);
+      border: 2px solid #334155;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 3 Columns overlay */
+    .lanes-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: calc(100% - 90px);
+      display: flex;
+    }
+
+    .lane {
+      flex: 1;
+      border-right: 1px dashed rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .lane:last-child {
+      border-right: none;
+    }
+
+    .lane:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Falling Ball */
+    .falling-ball {
+      position: absolute;
+      width: 110px;
+      height: 55px;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      border: 3px solid #fff;
+      border-radius: 28px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #0f172a;
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.6);
+      transform: translateX(-50%);
+      transition: left 0.12s ease-out;
+      z-index: 10;
+    }
+
+    /* Bottom Bins */
+    .bins-container {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 90px;
+      display: flex;
+      gap: 4px;
+      background-color: #020617;
+      padding: 6px;
+    }
+
+    .bin {
+      flex: 1;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-weight: 700;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.4);
+    }
+
+    .bin-s {
+      background: rgba(239, 68, 68, 0.2);
+      border: 2px solid var(--color-s);
+      color: #fca5a5;
+    }
+
+    .bin-z {
+      background: rgba(59, 130, 246, 0.2);
+      border: 2px solid var(--color-z);
+      color: #93c5fd;
+    }
+
+    .bin-iz {
+      background: rgba(16, 185, 129, 0.2);
+      border: 2px solid var(--color-iz);
+      color: #6ee7b7;
+    }
+
+    .bin-title {
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+    }
+
+    .bin-desc {
+      font-size: 0.7rem;
+      opacity: 0.8;
+      font-weight: 400;
+      margin-top: 2px;
+    }
+
+    /* Screen Flash Overlay */
+    .flash-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s ease-out;
+      z-index: 20;
+    }
+
+    .flash-overlay.correct {
+      background-color: rgba(34, 197, 94, 0.3);
+      opacity: 1;
+    }
+
+    .flash-overlay.wrong {
+      background-color: rgba(239, 68, 68, 0.3);
+      opacity: 1;
+    }
+
+    /* Feedback Banner */
+    .feedback-banner {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.95);
+      border: 2px solid var(--accent-yellow);
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      z-index: 25;
+      text-align: center;
+      display: none;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Controls for Mobile */
+    .controls-panel {
+      width: 100%;
+      max-width: 700px;
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .ctrl-btn {
+      flex: 1;
+      padding: 14px;
+      background-color: var(--card-bg);
+      border: 1px solid #334155;
+      color: white;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn:active {
+      background-color: #334155;
+      transform: scale(0.98);
+    }
+
+    /* Start / Overlay Screen */
+    .modal-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.92);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 30;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .start-btn {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 16px;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+    }
+
+    .start-btn:hover {
+      transform: scale(1.04);
+    }
+
+    .rule-box {
+      background: #1e293b;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 10px 0;
+      text-align: left;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      border-left: 4px solid var(--accent-yellow);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Plural Pronunciation Falling Ball</h1>
+      <div class="subtitle">Unit 2: My House — English 6 Global Success</div>
+    </div>
+    <button class="btn-download" onclick="downloadGame()">
+      <span>📦</span> Download Pronunciation Game
+    </button>
+  </header>
+
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-label">Score</span>
+      <span class="stat-value" id="score-val" style="color: #6ee7b7;">0</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Streak</span>
+      <span class="stat-value" id="streak-val" style="color: #fde047;">0</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Lives</span>
+      <span class="stat-value" id="lives-val">❤️❤️❤️</span>
+    </div>
+  </div>
+
+  <div class="game-viewport">
+    <div class="flash-overlay" id="flash-overlay"></div>
+    <div class="feedback-banner" id="feedback-banner"></div>
+
+    <!-- Clickable Lane Overlay -->
+    <div class="lanes-container">
+      <div class="lane" onclick="setLane(0)"></div>
+      <div class="lane" onclick="setLane(1)"></div>
+      <div class="lane" onclick="setLane(2)"></div>
+    </div>
+
+    <!-- Active Falling Element -->
+    <div class="falling-ball" id="falling-ball" style="display: none;">lamps</div>
+
+    <!-- Fixed Bottom Bins -->
+    <div class="bins-container">
+      <div class="bin bin-s" onclick="setLane(0)">
+        <div class="bin-title">/s/</div>
+        <div class="bin-desc">Voiceless<br>(/p/, /t/, /k/, /f/)</div>
+      </div>
+      <div class="bin bin-z" onclick="setLane(1)">
+        <div class="bin-title">/z/</div>
+        <div class="bin-desc">Voiced & Vowels<br>(/b/, /d/, /g/, /m/, /n/)</div>
+      </div>
+      <div class="bin bin-iz" onclick="setLane(2)">
+        <div class="bin-title">/iz/</div>
+        <div class="bin-desc">Sibilants<br>(/s/, /z/, /ʃ/, /tʃ/, /dʒ/)</div>
+      </div>
+    </div>
+
+    <!-- Start / Game Over Modal Screen -->
+    <div class="modal-overlay" id="modal-screen">
+      <h2 id="modal-title" style="font-size: 1.8rem; margin-bottom: 8px; color: #f59e0b;">Falling Ball Challenge</h2>
+      <p id="modal-desc" style="font-size: 0.95rem; max-width: 480px; color: #cbd5e1; margin-bottom: 12px;">
+        Catch the plural house words into the correct pronunciation bin at the bottom!
+      </p>
+
+      <div class="rule-box">
+        <strong>⚡ Quick Rules:</strong><br>
+        • <strong>/s/</strong>: ends in voiceless sound (e.g., <em>lamps, flats, chopsticks</em>)<br>
+        • <strong>/z/</strong>: ends in voiced sound/vowel (e.g., <em>beds, rooms, chairs</em>)<br>
+        • <strong>/iz/</strong>: ends in sibilants (e.g., <em>houses, fridges, dishes</em>)
+      </div>
+
+      <button class="start-btn" id="start-btn" onclick="startGame()">Start Game 🚀</button>
+    </div>
+  </div>
+
+  <div class="controls-panel">
+    <button class="ctrl-btn" onclick="moveLeft()">◀ Move Left</button>
+    <button class="ctrl-btn" onclick="moveRight()">Move Right ▶</button>
+  </div>
+
+  <script>
+    // Audio Synthesizer (Zero external dependencies)
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx;
+
+    function initAudio() {
+      if (!audioCtx) audioCtx = new AudioCtx();
+    }
+
+    function playSound(type) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      const now = audioCtx.currentTime;
+
+      if (type === 'correct') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, now); // C5
+        osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.15); // E5
+        gain.gain.setValueAtTime(0.3, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      } else if (type === 'wrong') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(180, now);
+        osc.frequency.linearRampToValueAtTime(110, now + 0.25);
+        gain.gain.setValueAtTime(0.3, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      } else if (type === 'move') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(400, now);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+        osc.start(now);
+        osc.stop(now + 0.05);
+      }
+    }
+
+    // Dataset: Unit 2 My House & Grade 6 Vocabulary
+    const wordBank = [
+      // /s/ sound (Lane 0)
+      { word: "lamps", target: 0, phonetic: "/s/", explanation: "ends in voiceless /p/" },
+      { word: "chopsticks", target: 0, phonetic: "/s/", explanation: "ends in voiceless /k/" },
+      { word: "flats", target: 0, phonetic: "/s/", explanation: "ends in voiceless /t/" },
+      { word: "roofs", target: 0, phonetic: "/s/", explanation: "ends in voiceless /f/" },
+      { word: "mats", target: 0, phonetic: "/s/", explanation: "ends in voiceless /t/" },
+      { word: "pots", target: 0, phonetic: "/s/", explanation: "ends in voiceless /t/" },
+      { word: "hats", target: 0, phonetic: "/s/", explanation: "ends in voiceless /t/" },
+      { word: "desks", target: 0, phonetic: "/s/", explanation: "ends in voiceless /k/" },
+
+      // /z/ sound (Lane 1)
+      { word: "beds", target: 1, phonetic: "/z/", explanation: "ends in voiced /d/" },
+      { word: "rooms", target: 1, phonetic: "/z/", explanation: "ends in voiced /m/" },
+      { word: "chairs", target: 1, phonetic: "/z/", explanation: "ends in voiced /r/" },
+      { word: "doors", target: 1, phonetic: "/z/", explanation: "ends in voiced /r/" },
+      { word: "tables", target: 1, phonetic: "/z/", explanation: "ends in voiced /l/" },
+      { word: "villas", target: 1, phonetic: "/z/", explanation: "ends in vowel sound /ə/" },
+      { word: "posters", target: 1, phonetic: "/z/", explanation: "ends in voiced /r/" },
+      { word: "sofas", target: 1, phonetic: "/z/", explanation: "ends in vowel sound /ə/" },
+      { word: "gardens", target: 1, phonetic: "/z/", explanation: "ends in voiced /n/" },
+
+      // /iz/ sound (Lane 2)
+      { word: "houses", target: 2, phonetic: "/iz/", explanation: "ends in sibilant /s/ sound" },
+      { word: "fridges", target: 2, phonetic: "/iz/", explanation: "ends in sibilant /dʒ/ sound" },
+      { word: "dishes", target: 2, phonetic: "/iz/", explanation: "ends in sibilant /ʃ/ sound" },
+      { word: "boxes", target: 2, phonetic: "/iz/", explanation: "ends in sibilant /ks/ sound" },
+      { word: "watches", target: 2, phonetic: "/iz/", explanation: "ends in sibilant /tʃ/ sound" },
+      { word: "benches", target: 2, phonetic: "/iz/", explanation: "ends in sibilant /tʃ/ sound" },
+      { word: "classes", target: 2, phonetic: "/iz/", explanation: "ends in sibilant /s/ sound" }
+    ];
+
+    // State Variables
+    let currentLane = 1; // 0: left, 1: center, 2: right
+    let ballY = 0;
+    let fallSpeed = 1.2;
+    let score = 0;
+    let streak = 0;
+    let lives = 3;
+    let currentWordObj = null;
+    let isPlaying = false;
+    let animationFrameId = null;
+
+    // DOM Elements
+    const ballEl = document.getElementById('falling-ball');
+    const scoreEl = document.getElementById('score-val');
+    const streakEl = document.getElementById('streak-val');
+    const livesEl = document.getElementById('lives-val');
+    const flashEl = document.getElementById('flash-overlay');
+    const feedbackEl = document.getElementById('feedback-banner');
+    const modalScreen = document.getElementById('modal-screen');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDesc = document.getElementById('modal-desc');
+
+    const lanePositions = [16.66, 50, 83.33]; // percentage positions for X
+
+    function updateBallPosition() {
+      ballEl.style.left = lanePositions[currentLane] + '%';
+      ballEl.style.top = ballY + 'px';
+    }
+
+    function setLane(laneIndex) {
+      if (!isPlaying) return;
+      currentLane = Math.max(0, Math.min(2, laneIndex));
+      playSound('move');
+      updateBallPosition();
+    }
+
+    function moveLeft() {
+      setLane(currentLane - 1);
+    }
+
+    function moveRight() {
+      setLane(currentLane + 1);
+    }
+
+    // Keyboard listener
+    window.addEventListener('keydown', (e) => {
+      if (!isPlaying) return;
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') moveLeft();
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') moveRight();
+    });
+
+    function spawnWord() {
+      const randomIndex = Math.floor(Math.random() * wordBank.length);
+      currentWordObj = wordBank[randomIndex];
+      ballEl.textContent = currentWordObj.word;
+      ballY = 0;
+      currentLane = 1; // start in middle
+      updateBallPosition();
+      ballEl.style.display = 'flex';
+    }
+
+    function showFeedback(text, isSuccess) {
+      feedbackEl.textContent = text;
+      feedbackEl.style.borderColor = isSuccess ? '#10b981' : '#ef4444';
+      feedbackEl.style.display = 'block';
+      setTimeout(() => {
+        feedbackEl.style.display = 'none';
+      }, 1800);
+    }
+
+    function flashScreen(type) {
+      flashEl.className = `flash-overlay ${type}`;
+      setTimeout(() => {
+        flashEl.className = 'flash-overlay';
+      }, 200);
+    }
+
+    function handleCatch() {
+      const isCorrect = currentLane === currentWordObj.target;
+
+      if (isCorrect) {
+        score += 10;
+        streak += 1;
+        fallSpeed = Math.min(3.5, 1.2 + Math.floor(score / 40) * 0.3); // Speed increases gradually
+        playSound('correct');
+        flashScreen('correct');
+        showFeedback(`✨ Correct! "${currentWordObj.word}" → ${currentWordObj.phonetic}`, true);
+      } else {
+        lives -= 1;
+        streak = 0;
+        playSound('wrong');
+        flashScreen('wrong');
+        showFeedback(`❌ Oops! "${currentWordObj.word}" ends in ${currentWordObj.phonetic} (${currentWordObj.explanation})`, false);
+      }
+
+      // Update HUD
+      scoreEl.textContent = score;
+      streakEl.textContent = streak;
+      livesEl.textContent = '❤️'.repeat(Math.max(0, lives));
+
+      if (lives <= 0) {
+        endGame();
+      } else {
+        spawnWord();
+      }
+    }
+
+    function gameLoop() {
+      if (!isPlaying) return;
+
+      ballY += fallSpeed;
+      ballEl.style.top = ballY + 'px';
+
+      // Hit bottom check (480px total height - 90px bin height - 55px ball height = ~335px)
+      if (ballY >= 335) {
+        handleCatch();
+      }
+
+      if (isPlaying) {
+        animationFrameId = requestAnimationFrame(gameLoop);
+      }
+    }
+
+    function startGame() {
+      initAudio();
+      score = 0;
+      streak = 0;
+      lives = 3;
+      fallSpeed = 1.2;
+
+      scoreEl.textContent = score;
+      streakEl.textContent = streak;
+      livesEl.textContent = '❤️❤️❤️';
+
+      modalScreen.style.display = 'none';
+      isPlaying = true;
+      spawnWord();
+      cancelAnimationFrame(animationFrameId);
+      gameLoop();
+    }
+
+    function endGame() {
+      isPlaying = false;
+      ballEl.style.display = 'none';
+      cancelAnimationFrame(animationFrameId);
+
+      modalTitle.textContent = "Game Over!";
+      modalDesc.innerHTML = `Great effort! You scored <strong>${score}</strong> points.<br>Keep practicing your plural pronunciation!`;
+      document.getElementById('start-btn').textContent = "Play Again 🔄";
+      modalScreen.style.display = 'flex';
+    }
+
+    // MANDATORY OFFLINE DOWNLOAD FUNCTION
+    function downloadGame() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "PhoneticsChallenge_Grade6.html";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
